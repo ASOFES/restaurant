@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Carte du Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header class="restaurant-header">
+        <h1 contenteditable="true">Le Gourmet Délicieux</h1>
+        <p class="tagline" contenteditable="true">Cuisine raffinée & saveurs authentiques</p>
+        <div class="contact-info">
+            <p contenteditable="true">📍 123 Rue de la Gastronomie, Paris</p>
+            <p contenteditable="true">📞 01 23 45 67 89</p>
+        </div>
+        <div class="edit-hint" style="margin-top: 1rem; font-size: 0.9rem; background: rgba(255,255,255,0.1); padding: 5px; border-radius: 4px; display: inline-block;">
+            ✏️ Astuce : Cliquez sur les textes pour les modifier et <b>sur les images pour les changer</b> !
+        </div>
+        <div class="action-buttons" data-html2canvas-ignore="true" style="margin-top: 1rem;">
+            <button onclick="downloadMenuPDF()" class="btn-download">📄 Télécharger le Menu en PDF</button>
+        </div>
+    </header>
+
+    <main class="menu-container">
+        
+        <section class="menu-section">
+            <h2 class="section-title">Entrées</h2>
+            <div class="menu-items">
+                <article class="dish">
+                    <img src="images/image1.png" alt="Velouté de Potimarron" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Velouté de Potimarron</h3>
+                            <span class="dish-price" contenteditable="true">12 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Crème de potimarron onctueuse, éclats de châtaignes et huile de truffe.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+
+                <article class="dish">
+                    <img src="images/image2.png" alt="Carpaccio de Saint-Jacques" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Carpaccio de Saint-Jacques</h3>
+                            <span class="dish-price" contenteditable="true">16 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Fines tranches de Saint-Jacques, citron vert, baies roses et aneth.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Plats Principaux</h2>
+            <div class="menu-items">
+                <article class="dish">
+                    <img src="images/image3.png" alt="Filet de Bœuf Rossini" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Filet de Bœuf Rossini</h3>
+                            <span class="dish-price" contenteditable="true">28 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Cœur de filet de bœuf, foie gras poêlé, sauce madère et gratin dauphinois.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+
+                <article class="dish">
+                    <img src="images/image4.png" alt="Risotto aux Gambas" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Risotto aux Gambas</h3>
+                            <span class="dish-price" contenteditable="true">24 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Riz Carnaroli crémeux, gambas grillées, safran et parmesan 24 mois.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+                
+                <article class="dish">
+                    <img src="images/image5.png" alt="Magret de Canard" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Magret de Canard</h3>
+                            <span class="dish-price" contenteditable="true">26 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Rôti au miel et aux épices, purée de patates douces.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-title">Desserts</h2>
+            <div class="menu-items">
+                <article class="dish">
+                    <img src="images/image6.png" alt="Fondant au Chocolat" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Fondant au Chocolat</h3>
+                            <span class="dish-price" contenteditable="true">10 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Cœur coulant Valrhona, glace vanille artisanale.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+
+                <article class="dish">
+                    <img src="images/image7.png" alt="Tarte Citron Meringuée" class="dish-image" onclick="triggerImageUpload(this)">
+                    <div class="dish-content">
+                        <div class="dish-header">
+                            <h3 class="dish-name">Tarte Citron Meringuée</h3>
+                            <span class="dish-price" contenteditable="true">11 000 FC</span>
+                        </div>
+                        <p class="dish-description" contenteditable="true">Sablé breton, crémeux citron et meringue italienne légère.</p>
+                        <button class="btn-print" onclick="printDish(this)">Imprimer ce plat</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="restaurant-footer">
+        <p>Prix nets en Francs Congolais (FC), taxes et service compris.</p>
+        <p>www.legourmetdelicieux.com</p>
+    </footer>
+
+    <!-- Hidden file input for image upload -->
+    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+
+    <script>
+        // Image Upload Logic
+        let currentImageElement = null;
+        const imageInput = document.getElementById('imageInput');
+
+        function triggerImageUpload(imgElement) {
+            currentImageElement = imgElement;
+            imageInput.click();
+        }
+
+        imageInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    if (currentImageElement) {
+                        currentImageElement.src = e.target.result;
+                    }
+                }
+                
+                reader.readAsDataURL(this.files[0]);
+            }
+            // Reset input so same file can be selected again if needed
+            this.value = '';
+        });
+
+        // Print Logic
+        function printDish(button) {
+            // Find the closest dish container
+            const dish = button.closest('.dish');
+            const menuItems = dish.closest('.menu-items');
+            const menuSection = dish.closest('.menu-section');
+            
+            // Add a temporary class to body to indicate single dish print mode
+            document.body.classList.add('print-single-mode');
+            
+            // Add classes to the selected dish and its parents to keep them visible
+            dish.classList.add('print-selected');
+            if (menuItems) menuItems.classList.add('print-parent');
+            if (menuSection) menuSection.classList.add('print-parent');
+            
+            // Print
+            window.print();
+            
+            // Cleanup after print dialog is closed
+            setTimeout(() => {
+                document.body.classList.remove('print-single-mode');
+                dish.classList.remove('print-selected');
+                if (menuItems) menuItems.classList.remove('print-parent');
+                if (menuSection) menuSection.classList.remove('print-parent');
+            }, 500);
+        }
+
+        // PDF Download Logic
+        function downloadMenuPDF() {
+            // Select the element to convert
+            const element = document.body;
+            
+            // Add pdf-mode class to optimize layout for PDF generation
+            document.body.classList.add('pdf-mode');
+            
+            // Configuration for html2pdf
+            const opt = {
+                margin:       [10, 10, 10, 10], // top, left, bottom, right in mm
+                filename:     'Menu-Restaurant.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, letterRendering: true, ignoreElements: (element) => element.classList.contains('btn-print') || element.classList.contains('edit-hint') },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // Start the conversion
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Remove pdf-mode class after PDF is generated
+                document.body.classList.remove('pdf-mode');
+            }).catch((err) => {
+                console.error(err);
+                document.body.classList.remove('pdf-mode');
+            });
+        }
+
+        // Handle after print event to be safe
+        window.onafterprint = function() {
+            document.body.classList.remove('print-single-mode');
+            const selected = document.querySelector('.print-selected');
+            if (selected) selected.classList.remove('print-selected');
+            
+            const parents = document.querySelectorAll('.print-parent');
+            parents.forEach(p => p.classList.remove('print-parent'));
+        };
+    </script>
+
+</body>
+</html>

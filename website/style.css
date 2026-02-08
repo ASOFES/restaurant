@@ -1,0 +1,389 @@
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #c0392b; /* A nice deep red for accents */
+    --gold-color: #d4af37;
+    --bg-color: #f9f9f9;
+    --card-bg: #ffffff;
+    --text-color: #333;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Header */
+.restaurant-header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.restaurant-header h1 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--gold-color);
+}
+
+.tagline {
+    font-style: italic;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info p {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 0.9rem;
+}
+
+/* Menu Container */
+.menu-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* Sections */
+.menu-section {
+    margin-bottom: 3rem;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--accent-color);
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* Dishes */
+.menu-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.dish {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Align items vertically in center */
+}
+
+.dish-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%; /* Circular images looks elegant */
+    margin-right: 1.5rem;
+    border: 3px solid var(--gold-color);
+    flex-shrink: 0; /* Prevent image from shrinking */
+}
+
+.dish-content {
+    width: 100%;
+}
+
+.dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 0.2rem;
+}
+
+.dish-name {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.dish-price {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+    white-space: nowrap;
+}
+
+.dish-description {
+    font-size: 0.95rem;
+    color: #666;
+    font-style: italic;
+}
+
+/* Print Button */
+.btn-print {
+    background-color: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+}
+
+.btn-print:hover {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+/* Footer */
+.restaurant-footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: #333;
+    color: #ccc;
+    font-size: 0.8rem;
+    margin-top: 3rem;
+}
+
+/* Responsive adjustments for screens */
+@media (min-width: 768px) {
+    .menu-items {
+        grid-template-columns: 1fr 1fr; /* Two columns on larger screens */
+        gap: 2rem;
+    }
+    
+    .dish {
+        /* Ensure items align nicely in grid */
+        height: 100%; 
+    }
+}
+
+/* Editable fields styling */
+[contenteditable="true"]:hover {
+    background-color: rgba(212, 175, 55, 0.1); /* Subtle gold background on hover */
+    cursor: text;
+    border-radius: 4px;
+    outline: 1px dashed var(--gold-color);
+}
+
+.dish-image:hover {
+    cursor: pointer;
+    opacity: 0.8;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    transition: all 0.2s;
+}
+
+[contenteditable="true"]:focus {
+    background-color: #fff;
+    outline: 2px solid var(--accent-color);
+    padding: 2px;
+    border-radius: 4px;
+}
+
+/* --- PRINT STYLES --- */
+@media print {
+    body {
+        background-color: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    /* Hide the edit hint when printing */
+    .edit-hint {
+        display: none !important;
+    }
+
+    .restaurant-header {
+        background-color: transparent;
+        color: black;
+        padding: 1rem 0;
+        border-bottom: 2px solid black;
+    }
+
+    .restaurant-header h1 {
+        color: black;
+        font-size: 24pt;
+    }
+
+    .menu-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .menu-section {
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 2rem;
+        break-inside: avoid;
+        page-break-inside: avoid; /* Legacy support */
+        page-break-after: auto; 
+        border: none;
+    }
+    
+    .menu-section:last-child {
+        page-break-after: auto;
+    }
+
+    .section-title {
+        color: black;
+        font-size: 18pt;
+        text-align: center;
+        border-bottom: 1px solid black;
+        margin-bottom: 1.5rem;
+        margin-top: 1rem;
+        page-break-after: avoid; /* Keep title with content */
+    }
+
+    .menu-items {
+        display: block;
+    }
+
+    .dish {
+        margin-bottom: 1.5rem;
+        break-inside: avoid;
+        page-break-inside: avoid; /* Legacy support */
+        border-bottom: 1px dotted #ccc;
+        padding-bottom: 1rem;
+    }
+    
+    .dish:last-child {
+        border-bottom: none;
+    }
+
+    .dish-image {
+        width: 80px;
+        height: 80px;
+        border: 1px solid #999;
+        margin-right: 1rem;
+    }
+
+    .dish-name {
+        color: black;
+        font-weight: bold;
+    }
+
+    .dish-price {
+        color: black;
+    }
+
+    .dish-description {
+        color: #444;
+    }
+
+    .restaurant-footer {
+        background-color: transparent;
+        color: black;
+        border-top: 1px solid black;
+        padding: 1rem 0;
+    }
+    
+    /* Hide URL prints in some browsers */
+    a[href]:after {
+        content: none !important;
+    }
+
+    /* Hide print buttons when printing */
+    .btn-print, .action-buttons {
+        display: none !important;
+    }
+
+    /* --- Single Dish Print Mode --- */
+    /* Hide everything at root level except main container */
+    body.print-single-mode > *:not(.menu-container) {
+        display: none !important;
+    }
+
+    /* Hide everything in menu container except sections that are parents */
+    body.print-single-mode .menu-container > *:not(.print-parent) {
+        display: none !important;
+    }
+
+    /* Hide everything in section except menu-items that are parents */
+    body.print-single-mode .menu-section.print-parent > *:not(.print-parent) {
+        display: none !important;
+    }
+    
+    /* Hide everything in menu-items except the selected dish */
+    body.print-single-mode .menu-items.print-parent > *:not(.print-selected) {
+        display: none !important;
+    }
+
+    /* Reset display for the path to the item */
+    body.print-single-mode .menu-container,
+    body.print-single-mode .menu-section.print-parent,
+    body.print-single-mode .menu-items.print-parent {
+        display: block !important;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        width: 100%;
+        max-width: none;
+    }
+
+    /* Show ONLY the selected dish */
+    body.print-single-mode .dish.print-selected {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 90vh; /* Nearly full page height */
+        text-align: center;
+        page-break-after: always;
+        border: 2px solid #000;
+        padding: 2rem;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-image {
+        width: 300px; /* Much larger image */
+        height: 300px;
+        margin: 0 0 2rem 0;
+        border: 5px solid black;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-content {
+        width: 100%;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-header {
+        flex-direction: column;
+        border-bottom: 2px solid black;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-name {
+        font-size: 36pt;
+        margin-bottom: 1rem;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-price {
+        font-size: 24pt;
+        color: black;
+    }
+
+    body.print-single-mode .dish.print-selected .dish-description {
+        font-size: 18pt;
+        color: #222;
+        font-style: normal;
+    }
+}
